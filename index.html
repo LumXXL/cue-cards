@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cue Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">CUE&nbsp;CARDS</div>
+  <nav class="view-toggle" role="tablist">
+    <button class="view-btn active" data-view="board" role="tab" aria-selected="true">BOARD</button>
+    <button class="view-btn" data-view="script" role="tab" aria-selected="false">SCRIPT</button>
+  </nav>
+  <div class="topbar-actions">
+    <button id="btn-export-json" title="Export project as JSON">EXPORT JSON</button>
+    <button id="btn-import-json" title="Import project JSON">IMPORT JSON</button>
+    <input type="file" id="file-import" accept="application/json" hidden>
+    <button id="btn-copy-text" title="Copy full script as plain text">COPY TEXT</button>
+    <button id="btn-export-fountain" class="primary" title="Download as .fountain">EXPORT FOUNTAIN</button>
+  </div>
+</header>
+
+<main>
+  <section id="board-view" class="view active">
+    <aside class="bank-panel">
+      <div class="bank-header">
+        <h2>BANK</h2>
+      </div>
+      <div id="bank-list" class="bank-list card-list"></div>
+    </aside>
+    <div class="grid-panel">
+      <div class="grid-header">
+        <button id="btn-new-card" title="Add a new card to the board">+ NEW CARD</button>
+      </div>
+      <div id="grid-list" class="grid-list card-list"></div>
+    </div>
+  </section>
+
+  <section id="script-view" class="view">
+    <div id="script-list" class="script-list"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.js"></script>
+<script src="state.js"></script>
+<script src="board.js"></script>
+<script src="script.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

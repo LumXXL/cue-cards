@@ -1,0 +1,647 @@
+/* ---------- Cue Cards — style.css ---------- */
+
+:root {
+  --ink: #111110;
+  --paper: #ffffff;
+  --grey-0: #f4f3f0;
+  --grey-1: #e7e5df;
+  --grey-2: #c9c6bd;
+  --grey-3: #8f8c83;
+  --red: #b3402f;
+
+  --card-manila: #e8dcc0;
+  --card-legal: #f2edad;
+  --card-pink: #f0d2d8;
+  --card-blue: #d1e0ea;
+  --card-green: #d7e4d1;
+
+  --border-w: 2px;
+  --radius: 2px;
+
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-script: 'Courier Prime', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--grey-0);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: var(--border-w) solid var(--ink);
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.view-toggle {
+  display: flex;
+  border: var(--border-w) solid var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.view-btn {
+  background: transparent;
+  color: var(--paper);
+  border: none;
+  padding: 7px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.view-btn + .view-btn {
+  border-left: var(--border-w) solid var(--paper);
+}
+
+.view-btn.active {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.topbar-actions button {
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--border-w) solid var(--paper);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.topbar-actions button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.topbar-actions button.primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.topbar-actions button.primary:hover {
+  background: var(--grey-1);
+}
+
+/* ---------- Views ---------- */
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+#board-view.active {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ---------- Bank panel ---------- */
+
+.bank-panel {
+  flex: 0 0 240px;
+  min-height: calc(100vh - 56px);
+  padding: 18px 14px;
+  background-color: var(--grey-1);
+  background-image: radial-gradient(rgba(17,17,16,0.1) 1px, transparent 1px);
+  background-size: 15px 15px;
+  border-right: var(--border-w) solid var(--ink);
+}
+
+.bank-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.bank-header h2 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.grid-header {
+  margin-bottom: 14px;
+}
+
+#btn-new-card {
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#btn-new-card:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 80px;
+}
+
+/* ---------- Grid panel ---------- */
+
+.grid-panel {
+  flex: 1 1 auto;
+  padding: 18px;
+  min-height: calc(100vh - 56px);
+  background-color: var(--grey-0);
+  background-image: radial-gradient(rgba(17,17,16,0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.grid-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  position: relative;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card-manila);
+  box-shadow: 3px 3px 0 rgba(17,17,16,0.9);
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform .18s cubic-bezier(.2,.8,.3,1.1), box-shadow .18s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 5px 6px 0 rgba(17,17,16,0.9);
+}
+
+.card[data-colour="manila"] { background: var(--card-manila); }
+.card[data-colour="legal"]  { background: var(--card-legal); }
+.card[data-colour="pink"]   { background: var(--card-pink); }
+.card[data-colour="blue"]   { background: var(--card-blue); }
+.card[data-colour="green"]  { background: var(--card-green); }
+
+.card.sortable-ghost {
+  opacity: 0.35;
+  transition: none;
+}
+
+.card.sortable-chosen {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 6px 7px 0 rgba(17,17,16,0.9);
+}
+
+/* Sortable's forceFallback drag helper repositions this element via inline
+   transform on every pointer move; a CSS transition on transform makes it
+   perpetually chase the cursor instead of tracking it, which reads as the
+   card "resisting" the drag. Kill the transition for the duration of a drag. */
+.card.sortable-chosen,
+.card.sortable-fallback,
+.card.sortable-drag {
+  transition: none !important;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  padding: 6px 8px 0 8px;
+  min-height: 26px;
+}
+
+.card-top-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-drag-handle {
+  width: 26px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  color: var(--ink);
+  opacity: 0.55;
+  font-size: 13px;
+  letter-spacing: 1px;
+  user-select: none;
+  touch-action: none;
+  flex: 0 0 auto;
+}
+
+.card-drag-handle:active {
+  cursor: grabbing;
+}
+
+.card-drag-handle:hover {
+  opacity: 1;
+}
+
+.connector-toggle {
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+  opacity: 0.45;
+  border-radius: var(--radius);
+}
+
+.connector-toggle:hover {
+  opacity: 1;
+  background: rgba(17,17,16,0.08);
+}
+
+.connector-toggle.hidden-first {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.connector-slot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 2px 3px;
+}
+
+.connector-slot select {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.connector-slot.is-and-then {
+  border-color: var(--red);
+  background: #fbe9e6;
+}
+
+.connector-slot.is-and-then select {
+  color: var(--red);
+}
+
+.connector-remove {
+  background: none;
+  border: none;
+  color: var(--grey-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 3px;
+  line-height: 1;
+}
+
+.connector-remove:hover {
+  color: var(--red);
+}
+
+.card-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.card-icon-btn {
+  background: none;
+  border: none;
+  color: var(--ink);
+  opacity: 0.5;
+  font-size: 13px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: var(--radius);
+}
+
+.card-icon-btn:hover {
+  opacity: 1;
+  background: rgba(17,17,16,0.08);
+}
+
+.card-icon-btn.delete-btn:hover {
+  color: var(--red);
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: 6px 10px 8px 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  outline: none;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+.card-body:empty:before {
+  content: attr(data-placeholder);
+  color: rgba(17,17,16,0.4);
+}
+
+.card-body:focus {
+  background: rgba(255,255,255,0.35);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 8px 8px 8px;
+}
+
+.swatches {
+  display: flex;
+  gap: 5px;
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  padding: 0;
+}
+
+.swatch[data-colour="manila"] { background: var(--card-manila); }
+.swatch[data-colour="legal"]  { background: var(--card-legal); }
+.swatch[data-colour="pink"]   { background: var(--card-pink); }
+.swatch[data-colour="blue"]   { background: var(--card-blue); }
+.swatch[data-colour="green"]  { background: var(--card-green); }
+
+.swatch.active {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.empty-hint {
+  grid-column: 1 / -1;
+  border: 2px dashed var(--grey-2);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  color: var(--grey-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ---------- Script view ---------- */
+
+#script-view.active {
+  display: block;
+}
+
+.script-list {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 120px 20px;
+}
+
+.script-block {
+  position: relative;
+  background: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  padding: 14px 18px 16px 18px;
+  transition: background-color .25s ease;
+}
+
+.script-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  background: var(--grey-1);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  color: var(--ink);
+}
+
+.back-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.scene-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--grey-3);
+}
+
+.script-lines {
+  font-family: var(--font-script);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.line {
+  outline: none;
+  min-height: 1.4em;
+  padding: 1px 0;
+}
+
+.line:empty:before {
+  content: attr(data-placeholder);
+  color: var(--grey-2);
+}
+
+.line-heading {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 10px 0 6px 0;
+  letter-spacing: 0.02em;
+}
+
+.line-action {
+  margin: 4px 0;
+}
+
+.line-character {
+  margin: 10px 0 0 30%;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.line-parenthetical {
+  margin: 0 0 0 24%;
+  color: var(--grey-3);
+}
+
+.line-parenthetical:before {
+  content: "(";
+}
+.line-parenthetical:after {
+  content: ")";
+}
+
+.line-dialogue {
+  margin: 0 0 8px 16%;
+  max-width: 62%;
+}
+
+.line-transition {
+  text-align: right;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.line-row {
+  position: relative;
+}
+
+.line-remove {
+  position: absolute;
+  right: -22px;
+  top: 0;
+  background: none;
+  border: none;
+  color: var(--grey-2);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+
+.line-row:hover .line-remove {
+  opacity: 1;
+}
+
+.line-remove:hover {
+  color: var(--red);
+}
+
+.insert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--grey-2);
+}
+
+.insert-row button {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 5px 9px;
+  color: var(--ink);
+}
+
+.insert-row button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.script-block.flash {
+  background: #fff6cf;
+}
+
+.script-empty {
+  color: var(--grey-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  z-index: 100;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .grid-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bank-panel {
+    flex: 0 0 180px;
+  }
+}
