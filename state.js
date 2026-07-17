@@ -2,7 +2,13 @@
  * Cue Cards — state.js
  * Single source of truth: an ordered array of scene objects.
  * Every mutation goes through the functions below, then calls notify(),
- * which persists to localStorage and re-renders every subscribed view.
+ * which persists to sessionStorage and re-renders every subscribed view.
+ *
+ * sessionStorage (not localStorage) is deliberate: it's per-tab, so it acts
+ * as a crash-recovery buffer for whatever file THIS tab has open, without
+ * clobbering another tab that has a different file open. The real source
+ * of truth once a project has been saved/opened is the file on disk,
+ * managed by file.js.
  */
 (function () {
   const STORAGE_KEY = 'cue-cards-v1';
@@ -20,7 +26,7 @@
   }
 
   function load() {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
@@ -37,7 +43,7 @@
   }
 
   function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(scenes));
   }
 
   function subscribe(fn) {
@@ -63,6 +69,11 @@
 
   function findScene(id) {
     return scenes.find((s) => s.id === id);
+  }
+
+  function reset() {
+    scenes = [];
+    notify();
   }
 
   function addScene(placed) {
@@ -163,6 +174,7 @@
     getPlaced,
     getBank,
     findScene,
+    reset,
     addScene,
     removeScene,
     updateSceneText,

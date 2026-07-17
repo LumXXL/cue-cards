@@ -74,29 +74,6 @@
       CueExport.download('cue-cards.fountain', CueExport.toFountain(), 'text/plain');
       toast('Fountain file downloaded');
     });
-
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      CueExport.download('cue-cards.json', CueState.exportJSON(), 'application/json');
-      toast('Project exported as JSON');
-    });
-
-    const fileInput = document.getElementById('file-import');
-    document.getElementById('btn-import-json').addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          CueState.importJSON(reader.result);
-          toast('Project imported');
-        } catch (err) {
-          toast('Import failed: ' + err.message);
-        }
-        fileInput.value = '';
-      };
-      reader.readAsText(file);
-    });
   }
 
   function init() {
@@ -104,6 +81,7 @@
     CueBoard.init();
     CueScript.init();
     wireTopbar();
+    CueFile.init();
   }
 
   document.addEventListener('DOMContentLoaded', init);

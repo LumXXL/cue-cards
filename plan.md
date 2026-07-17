@@ -94,6 +94,27 @@ Status: complete
 - [x] Final report: passed / fixed / deferred.
 Status: complete
 
+### Phase 10 — Real file save/open (post-v1)
+- [x] `file.js`: New / Open / Save / Save As backed by the File System Access
+  API (`showSaveFilePicker`/`showOpenFilePicker`) in Chrome/Edge — Save
+  writes straight back to the same file on disk, Ctrl/Cmd+S re-saves
+  without a dialog.
+- [x] Fallback for Safari/Firefox (no File System Access API): Save
+  downloads a `.json` file, Open re-uses the existing hidden
+  `<input type=file>` upload flow. Same JSON shape either way.
+- [x] Filename + unsaved-changes dot shown in the top bar; `beforeunload`
+  warns before closing a tab with unsaved changes.
+- [x] Architecture change: `state.js`'s autosave buffer moved from
+  `localStorage` to `sessionStorage`. localStorage is shared across every
+  tab on the origin, which would let two tabs with two different files
+  open stomp on each other's crash-recovery buffer; sessionStorage is
+  per-tab, so **one open file = one browser tab**, cleanly, with no new
+  multi-document state model needed.
+- [x] Deliberately did not build an in-app multi-file/tab switcher —
+  would mean state.js juggling several scene arrays at once. One tab per
+  file is simpler and fits the existing single-source-of-truth array.
+Status: complete
+
 ## Errors Encountered
 | Error | Attempt | Resolution |
 |-------|---------|------------|

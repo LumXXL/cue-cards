@@ -13,14 +13,19 @@
 
 <header class="topbar">
   <div class="brand">CUE&nbsp;CARDS</div>
+  <div class="file-status" title="Current project file">
+    <span id="file-name">Untitled</span><span id="file-dirty" class="dirty-dot" hidden>&bull;</span>
+  </div>
   <nav class="view-toggle" role="tablist">
     <button class="view-btn active" data-view="board" role="tab" aria-selected="true">BOARD</button>
     <button class="view-btn" data-view="script" role="tab" aria-selected="false">SCRIPT</button>
   </nav>
   <div class="topbar-actions">
-    <button id="btn-export-json" title="Export project as JSON">EXPORT JSON</button>
-    <button id="btn-import-json" title="Import project JSON">IMPORT JSON</button>
-    <input type="file" id="file-import" accept="application/json" hidden>
+    <button id="btn-new" title="New project">NEW</button>
+    <button id="btn-open" title="Open a project file (Ctrl/Cmd+O)">OPEN</button>
+    <button id="btn-save" title="Save (Ctrl/Cmd+S)">SAVE</button>
+    <button id="btn-save-as" title="Save As… (Ctrl/Cmd+Shift+S)">SAVE AS</button>
+    <input type="file" id="file-input" accept="application/json" hidden>
     <button id="btn-copy-text" title="Copy full script as plain text">COPY TEXT</button>
     <button id="btn-export-fountain" class="primary" title="Download as .fountain">EXPORT FOUNTAIN</button>
   </div>
@@ -55,6 +60,7 @@
 <script src="board.js"></script>
 <script src="script.js"></script>
 <script src="export.js"></script>
+<script src="file.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
